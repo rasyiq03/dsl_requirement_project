@@ -1,0 +1,28 @@
+{
+  "name": "reqspec-antlr-ts",
+  "version": "1.0.0",
+  "description": "DSL ReqSpec using ANTLR4TS",
+  "main": "dist/index.js",
+  "scripts": {
+    "generate": "npx antlr4ts -visitor -o src/parser grammar/ReqSpec.g4",
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "gen-and-start": "npm run generate && npm run start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "antlr4ts": "^0.5.0-alpha.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.25",
+    "antlr4ts-cli": "^0.5.0-alpha.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "directories": {
+    "requirement": "requirements"
+  },
+  "type": "commonjs"
+}

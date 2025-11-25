@@ -1,0 +1,59 @@
+system FinriendSystem {
+
+  feature FinriendAIChat {
+    input: userPrompt, userFinancialData
+    output: aiResponse
+    precondition: userPrompt != "" and userFinancialData >= 0
+    postcondition: aiResponse != ""
+    rule: aiResponse == aiResponse
+  }
+
+  feature DailyTaskGenerator {
+    input: userHistory, financialScore
+    output: taskList
+    precondition: financialScore >= 0
+    postcondition: taskList != ""
+    rule: financialScore >= 0
+  }
+
+  feature OCRInput {
+    input: imageData
+    output: extractedText
+    precondition: imageData != ""
+    postcondition: extractedText != ""
+    rule: extractedText == extractedText
+  }
+
+  feature VoiceToText {
+    input: audioData
+    output: parsedText
+    precondition: audioData != ""
+    postcondition: parsedText != ""
+    rule: parsedText == parsedText
+  }
+
+  feature StreakSystem {
+    input: lastUpdate, currentDate
+    output: streakCount
+    precondition: lastUpdate != "" and currentDate != ""
+    postcondition: streakCount >= 0
+    rule: streakCount >= 0
+  }
+
+  feature GroupChallengeSystem {
+    input: groupCode, userId
+    output: joinStatus
+    precondition: groupCode != "" and userId >= 0
+    postcondition: joinStatus != ""
+    rule: joinStatus == joinStatus
+  }
+
+  feature BadgeAcquisition {
+    input: userProgress, badgeRequirement
+    output: badgeUnlocked
+    precondition: userProgress >= 0 and badgeRequirement >= 0
+    postcondition: badgeUnlocked == "true" or badgeUnlocked == "false"
+    rule: badgeUnlocked == badgeUnlocked
+  }
+
+}

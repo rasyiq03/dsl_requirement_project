@@ -1,0 +1,18 @@
+// Example REQ file 
+system LibrarySystem {
+  feature BorrowBook {
+    input: userId, bookId
+    output: borrowStatus
+    precondition: stock > 0 and userId != ""
+    postcondition: borrowStatus == "success"
+    rule: stock >= 0
+  }
+
+  feature ReturnBook {
+    input: userId, bookId
+    output: returnStatus
+    precondition: borrowStatus == "success"
+    postcondition: returnStatus == "ok"
+    rule: stock >= 0
+  }
+}
